@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(160deg,#0f0c29,#302b63,#24243e);
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+/* شاشة الاسم */
+.intro{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.name{
+  font-size:40px;
+  color:#fff;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff0080 }
+  to{ text-shadow:0 0 30px #a855f7,0 0 60px #ff0080 }
+}
+
+.intro.hide{
+  opacity:0;
+  transition:1s;
+  pointer-events:none;
+}
+
+/* قلوب نازلة */
+.falling{
+  position:fixed;
+  top:-10px;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);opacity:0}
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  padding:15px;
+}
+
+/* الفيديو */
+.video-box{
+  position:relative;
+}
+
+video{
+  width:100%;
+  border-radius:20px;
+}
+
+/* زرار الصوت */
+.sound-btn{
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  background:rgba(0,0,0,0.6);
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  width:45px;
+  height:45px;
+  font-size:18px;
+}
+
+/* سحب */
+.swipe-hint{
+  text-align:center;
+  font-size:14px;
+  opacity:0.7;
+  margin:10px 0;
+}
+
+/* الكروت */
+.cards-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:15px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+}
+
+.cards-slider::-webkit-scrollbar{display:none}
+
+.card{
+  min-width:180px;
+  height:200px;
+  perspective:1000px;
+  scroll-snap-align:center;
+}
+
+.inner{
+  width:100%;
+  height:100%;
+  transition:0.8s;
+  transform-style:preserve-3d;
+}
+
+.card.flip .inner{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backface-visibility:hidden;
+}
+
+.front{background:#1c1c2e;font-size:24px;}
+.back{background:#ff0066;transform:rotateY(180deg);}
+
+/* تأثير */
+.effect{
+  position:absolute;
+  animation:pop 1s forwards;
+}
+
+@keyframes pop{
+  to{transform:translateY(-60px) scale(1.5);opacity:0}
+}
+
+/* رسالة */
+.text{
+  margin-top:15px;
+  background:rgba(255,255,255,0.06);
+  padding:15px;
+  border-radius:20px;
+  text-align:center;
+}
+
+/* زرار */
+.btn{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(45deg,#ff0080,#a855f7);
+  color:#fff;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div class="intro" id="intro">
+  <div class="name"> 🎂happy birthday🎂
+  ♡♡♡♡♡LOKA♡♡♡♡♡</div> 
+</div>
+
+<div class="container">
+
+<!-- الفيديو -->
+<div class="video-box">
+  <video id="vid" autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <button class="sound-btn" onclick="toggleSound()">🔇</button>
+</div>
+
+<div class="swipe-hint"> 👈اسحبي يمين وشمال
+👉
+و دوسي ع الكرت</div>
+
+<div class="cards-slider" id="slider">
+
+<!-- 10 كروت -->
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🎁</div><div class="back">انتي أجمل حاجة ❤️</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">❤️</div><div class="back">بحبك ًاوي 💖</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🎉</div><div class="back">عيد ميلاد سعيد 🎂</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">💌</div><div class="back">أحلى أخت في الدنيا 💕</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🌸</div><div class="back">ضحكتك بالدنيا 😊</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">⭐</div><div class="back">نجمتي ✨</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">💖</div><div class="back">اختي ونور عيني ❤️</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🎀</div><div class="back">هديتي من ربنا 🎁</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🌙</div><div class="back"> نورتي الدنيا زي القمر🌙</div></div></div>
+<div class="card" onclick="flip(this)"><div class="inner"><div class="front">🔥</div><div class="back">الدنيا بيكي أحلى 🔥</div></div></div>
+
+</div>
+
+<div class="text">كل سنة وإنتي طيبة يا أجمل وأحن أخت صغيرة في الدنيا ❤️🎂
+
+النهارده مش يوم عادي، ده يوم اتخلقت فيه روح مختلفة، روح خلت البيت له طعم تاني، وضحكتك بقت جزء من تفاصيله، وصوتك بقى علامة إن الحياة لسه فيها حاجة حلوة مهما كان التعب. يوم زي النهارده مش بس بنحتفل فيه بعيد ميلادك، إحنا بنحتفل فيه بنعمة وجودك بينا.
+
+من أول لحظة دخلتي فيها حياتنا، وإنتي جايبة معاكي حاجة كده صافية وبسيطة، كأنك قطعة نور صغيرة دخلت وسط الدنيا. كبرتي قدام عيني، لحظة بلحظة، يوم ورا يوم، وكل سنة كنتي بتبقي نسخة أحلى وأقرب للقلب. ومع كل سنة، كنتي بتثبتي إنك مش مجرد “أخت صغيرة”، لأ… إنتي حتة من القلب، وسبب من أسباب إن البيت ده يفضل فيه روح وضحك وحياة.
+
+فاكرة أيام الطفولة؟ الضحك اللي كان بسيط، والزعل اللي كان بيخلص في ثانية، والمواقف اللي كانت بتبان كبيرة علينا وإحنا صغيرين؟ كل ده كان بيعدي، بس إحساس وجودك كان ثابت… إن في حد صغير بس غالي جدًا، وحد مهم أوي في حياتي من غير ما يعمل مجهود عشان يبقى مهم، بس مجرد إنه موجود.
+
+إنتي يمكن لسه صغيرة في السن، بس جواكي قلب كبير أوي. قلب بيفهم، بيحس، وبيحب من غير شروط. وده مش حاجة سهلة تتلاقيها في أي حد. علشان كده دايمًا بحس إن ربنا رزقنا بيكي مش صدفة، لكن هدية حقيقية.
+
+في يوم زي ده، نفسي أقولك حاجات كتير… نفسي أقولك إنك دايمًا قوية حتى لو حسّيتي بغير كده، وإنك ذكية حتى لو شككتي في نفسك، وإنك جميلة في كل حالاتك، مش بس في شكلك، لكن في روحك، في طريقتك، في ضحكتك، في كل تفصيلة فيكي.
+
+الدنيا مش دايمًا بتكون سهلة، وحتقابلي أيام فيها ضغط وتعب وزعل، بس عايزك تفتكري حاجة واحدة بس: إن ليكي سند، وإن مهما حصل فيه حد واقف في ضهرك، بيحبك، وبيخاف عليكي، وعايزك دايمًا في أحسن حال. حتى لو مش دايمًا بيعرف يعبر، بس ده إحساس ثابت ومش بيتغير.
+
+نفسي حياتك الجاية تبقى مليانة حاجات حلوة… نجاح يفرح قلبك، صحاب حقيقيين، أيام بسيطة بس فيها راحة، وضحك من قلبك من غير تفكير. نفسي كل حاجة نفسك فيها تتحقق، خطوة خطوة، حتى لو الطريق طويل، المهم إنك توصلي.
+
+ومتنسيش أبدًا إنك مش محتاجة تبقي حد تاني عشان تكوني كويسة… إنتي كفاية زي ما إنتي. وجودك لوحده كفاية يخلّي الدنيا أحلى.
+
+وفي النهاية، مهما كتبت ومهما قولت، مش هقدر أوصف قد إيه إنتي غالية. بس اللي متأكد منه إنك دايمًا في القلب، ومفيش يوم هيعدي من غير ما تبقي جزء مهم من تفكيري وحياتي.
+
+كل سنة وإنتي بخير يا حتة من قلبي ❤️
+كل سنة وإنتي سبب فرحة لينا كلنا
+كل سنة وإنتي بخير وسعادة وراحة بال
+ويا رب السنة دي تبقى بداية حاجات حلوة كتير ليكي، وأيام تعوضك عن أي تعب شوفتيه قبل كده 🎂✨
+</div>
+
+<button class="btn" onclick="goNext()">دوسي هنا ❤️</button>
+
+</div>
+
+<script>
+/* شاشة البداية */
+setTimeout(()=>{
+  document.getElementById("intro").classList.add("hide");
+},3000);
+
+/* صوت الفيديو */
+function toggleSound(){
+  let v = document.getElementById("vid");
+  let btn = document.querySelector(".sound-btn");
+
+  if(v.muted){
+    v.muted = false;
+    btn.innerHTML = "🔊";
+  }else{
+    v.muted = true;
+    btn.innerHTML = "🔇";
+  }
+}
+
+/* قلوب نازلة */
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="falling";
+  h.innerHTML=Math.random()>0.5?"💖":"✨";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(10+Math.random()*15)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},200);
+
+/* تقليب */
+function flip(card){
+  card.classList.toggle("flip");
+
+  for(let i=0;i<25;i++){
+    let e=document.createElement("div");
+    e.className="effect";
+    e.innerHTML=Math.random()>0.5?"💖":"⭐";
+    e.style.left=Math.random()*120+"px";
+    e.style.top="100px";
+    card.appendChild(e);
+    setTimeout(()=>e.remove(),1000);
+  }
+}
+
+/* سحب سلس */
+let slider=document.getElementById("slider");
+let isDown=false,startX,scrollLeft;
+
+slider.addEventListener("mousedown",e=>{
+  isDown=true;
+  startX=e.pageX - slider.offsetLeft;
+  scrollLeft=slider.scrollLeft;
+});
+
+slider.addEventListener("mouseup",()=>isDown=false);
+slider.addEventListener("mouseleave",()=>isDown=false);
+
+slider.addEventListener("mousemove",e=>{
+  if(!isDown)return;
+  e.preventDefault();
+  let x=e.pageX - slider.offsetLeft;
+  let walk=(x-startX)*0.6;
+  slider.scrollLeft=scrollLeft - walk;
+});
+
+/* انتقال */
+function goNext(){
+  window.location.href="page3.html";
+}
+</script>
+
+</body>
+</html>
